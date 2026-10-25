@@ -38,6 +38,26 @@ object Util {
     (num/gc, den/gc)
   }
 
+  def modExPow(b: Int, e: Int, m: Int): Int = {
+    var ee = e
+    var bb = b
+    var res = 1
+
+    while (ee > 0) {
+      if ((ee % 2) == 1)
+        res = productModulo(bb, res, m)
+
+      bb = productModulo(bb, bb, m)
+      ee >>= 1
+    }
+
+    res
+  }
+
+  def sumMod(x: Int, y: Int, m: Int): Int = ((x.toLong + y.toLong) % m).toInt
+  
+  def diffMod(x: Int, y: Int, m: Int): Int = ((x.toLong + m.toLong - y.toLong) % m).toInt
+
   @tailrec
   private def gcd(x: Long, y: Long): Long = {
     val xAbs = Math.abs(x)
@@ -49,4 +69,6 @@ object Util {
 
     if (md == 0) mn else gcd(md, mn)
   }
+
+  private def productModulo(x: Int, y: Int, m: Int): Int = ((x.toLong * y.toLong) % m).toInt
 }

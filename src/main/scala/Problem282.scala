@@ -5,7 +5,7 @@ object Problem282 extends ProblemSolver {
   private lazy val md = Math.pow(14, 8).toInt
   private lazy val orbits = {
     val orbits = ArrayBuffer.empty[Int]
-    var next = getOrbit(md)
+    var next = md
 
     while (next > 2) {
       orbits.append(next)
@@ -16,7 +16,7 @@ object Problem282 extends ProblemSolver {
   }
 
   override protected def getSolution: String = {
-    val res4 = getResultForTower(3)
+    val res4 = getResultForTower(4)
     val resGt4 = getResultForTower(orbits.length)
 
     s"${Seq(1, 3, 7, 61, res4, resGt4, resGt4).foldLeft(0){ case (acc, x) => sumMod(acc, x, md) } }"
@@ -25,8 +25,8 @@ object Problem282 extends ProblemSolver {
   private def getResultForTower(tower: Int): Int = {
     val orbitsTower = orbits.take(tower)
 
-    val resExp = orbitsTower.reverse.foldLeft(16+orbitsTower.last){ case (res, m) => modExPow(2, res, m)+m }
-    diffMod(modExPow(2, resExp, md), 3, md)
+    val resExp = orbitsTower.reverse.foldLeft(16){ case (res, m) => modExPow(2, res, m) }
+    diffMod(resExp, 3, md)
   }
 
   private def getOrbit(n: Int): Int = {

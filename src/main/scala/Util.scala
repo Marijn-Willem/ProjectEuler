@@ -58,6 +58,35 @@ object Util {
   
   def diffMod(x: Int, y: Int, m: Int): Int = ((x.toLong + m.toLong - y.toLong) % m).toInt
 
+  def getTotient(n: Int, primes: Seq[Int]): Int = {
+    val maxPrime = Math.sqrt(n)
+
+    var totient = 1
+    var m = n
+    var indX = 0
+
+    while (m > 1 && indX < primes.length && primes(indX) <= maxPrime) {
+      val prime = primes(indX)
+
+      if ((m % prime) == 0) {
+        totient *= prime-1
+        m /= prime
+      }
+
+      while ((m % prime) == 0) {
+        totient *= prime
+        m /= prime
+      }
+
+      indX += 1
+    }
+
+    if (m > 1)
+      totient *= m-1
+
+    totient
+  }
+
   @tailrec
   private def gcd(x: Long, y: Long): Long = {
     val xAbs = Math.abs(x)

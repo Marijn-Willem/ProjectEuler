@@ -1,11 +1,14 @@
 import scala.collection.mutable.ArrayBuffer
-import Util.{sumMod, diffMod, modExPow}
+import Util.{getPrimes, sumMod, diffMod, modExPow, getTotient}
 
 object Problem282 extends ProblemSolver {
   private lazy val md = Math.pow(14, 8).toInt
+  private lazy val mdTot = 6*Math.pow(7, 7).toInt
+  private lazy val primes = getPrimes(Math.sqrt(mdTot).toInt)
   private lazy val orbits = {
     val orbits = ArrayBuffer.empty[Int]
-    var next = md
+    orbits.append(md)
+    var next = mdTot
 
     while (next > 2) {
       orbits.append(next)
@@ -19,7 +22,7 @@ object Problem282 extends ProblemSolver {
     val res4 = getResultForTower(4)
     val resGt4 = getResultForTower(orbits.length)
 
-    s"${Seq(1, 3, 7, 61, res4, resGt4, resGt4).foldLeft(0){ case (acc, x) => sumMod(acc, x, md) } }"
+    s"${Seq(1, 3, 7, 61, res4, resGt4, resGt4).foldLeft(0){ case (acc, x) => sumMod(acc, x, md) }}"
   }
 
   private def getResultForTower(tower: Int): Int = {
@@ -35,19 +38,7 @@ object Problem282 extends ProblemSolver {
     while ((m%2) == 0)
       m /= 2
 
-    if (m > 1) {
-      var b = 2
-      var c = 1
-
-      while (b != 1) {
-        b = (2 * b) % m
-        c += 1
-      }
-
-      c
-    }
-    else
-      0
+    getTotient(m, primes)
   }
 
   @main def print282(): Unit = print()

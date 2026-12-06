@@ -1,5 +1,4 @@
 import scala.annotation.tailrec
-import scala.collection.mutable.ArrayBuffer
 
 object Util {
   type Fractional = (Long, Long)

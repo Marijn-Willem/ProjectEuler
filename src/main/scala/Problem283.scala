@@ -1,49 +1,45 @@
-import Util.{getDivisors, getPrimes}
-
+// 28038042515673772
 object Problem283 extends ProblemSolver {
-  private lazy val ratioLimit = 4000000
-  private lazy val primes = getPrimes(ratioLimit)
+  override protected def getSolution: String = (2*Range(1, 1001).map(getSolutionForT).sum).toString
 
-  override protected def getSolution: String = Range(1, 1001).map(t => getSolutionFor(4*t*t)).sum.toString
+  private def getSolutionForT(t: Int): Long = {
+    val tf = 4*t*t
 
-  private def getSolutionFor(t: Int): Long = {
-    val divsT = getDivisors(t, primes)
-    var maxZ = t.toLong
-    var z = 1
+    var x = 0L
+    var y = 0L
+    var zn = 0L
+    var zd = 0L
 
-    var sp = 0L
+    def setVariables(xx: Long, yy: Long): Unit = {
+      x = xx
+      y = yy
 
-    while (z <= maxZ) {
-      val g = divsT.takeWhile(_ <= z).filter(d => (z%d) == 0).last
-      val d = (z / g) * (z / g)
-      val k = (z / g) * (t / g)
-      val modD = (d-(k%d))%d
-      val xy = k.toLong * (k + z * d).toLong
-      val divMax = Math.sqrt(xy.toDouble).toLong
-      val divsZ = getDivisors(z / g, primes)
-      val divsF2 = getDivisors(k + z * d, primes)
-
-      val divsAgg = (for {
-        dT <- divsT if ((t/g)%dT) == 0
-        dZ <- divsZ
-        dF2 <- divsF2
-        da = dT.toLong * dZ.toLong * dF2.toLong if da <= divMax && (da%d) == modD && ((xy/da)%d) == modD
-      } yield da).distinct
-
-      divsAgg.foreach(dv => {
-        val x = dv + k
-        val y = (xy / dv) + k
-
-        if (x > d*z && y > d*z) {
-          sp += (x/d) + (y/d) + z
-          maxZ = Math.min(maxZ, y/d)
-        }
-      })
-
-      z += 1
+      zn = tf * (x + y)
+      zd = x * y - tf
+      while (zd <= 0) {
+        y += 1
+        zn += tf
+        zd += x
+      }
     }
 
-    sp
+    def check(): Boolean = zn >= zd * y
+
+    setVariables(1, 2)
+    var sol = 0L
+
+    while (check()) {
+      while (check()) {
+        if ((zn%zd) == 0)
+          sol += x+y+(zn/zd)
+
+        setVariables(x, y+1)
+      }
+
+      setVariables(x+1, x+2)
+    }
+
+    sol
   }
 
   @main def print283(): Unit = print()

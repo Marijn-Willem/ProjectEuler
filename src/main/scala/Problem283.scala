@@ -1,4 +1,3 @@
-// 28038042515673772
 object Problem283 extends ProblemSolver {
   override protected def getSolution: String = (2*Range(1, 1001).map(getSolutionForT).sum).toString
 
@@ -10,22 +9,17 @@ object Problem283 extends ProblemSolver {
     var zn = 0L
     var zd = 0L
 
-    def setVariables(xx: Long, yy: Long): Unit = {
-      x = xx
-      y = yy
+    def setVariables(): Unit = {
+      x += 1
+      y = Math.max(x, Math.ceil((tf.toDouble+1.0)/x.toDouble).toLong)
 
       zn = tf * (x + y)
       zd = x * y - tf
-      while (zd <= 0) {
-        y += 1
-        zn += tf
-        zd += x
-      }
     }
 
     def check(): Boolean = zn >= zd * y
 
-    setVariables(1, 2)
+    setVariables()
     var sol = 0L
 
     while (check()) {
@@ -33,10 +27,12 @@ object Problem283 extends ProblemSolver {
         if ((zn%zd) == 0)
           sol += x+y+(zn/zd)
 
-        setVariables(x, y+1)
+        y += 1
+        zn += tf
+        zd += x
       }
 
-      setVariables(x+1, x+2)
+      setVariables()
     }
 
     sol

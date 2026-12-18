@@ -29,30 +29,6 @@ object Util {
     sieveArr.indices.filter(sieveArr)
   }
 
-  def getDivisors(n: Long, primes: Seq[Int]): Seq[Int] = {
-    var divisors = Seq(1)
-    val maxP = Math.sqrt(n.toDouble).toInt
-    
-    var m = n
-    var pIndX = 0
-    
-    while (m > 1 && pIndX < primes.length && primes(pIndX) <= maxP) {
-      val prime = primes(pIndX)
-      
-      while (m % prime == 0) {
-        divisors = (divisors ++ divisors.map(_ * prime)).distinct
-        m /= prime
-      }
-      
-      pIndX += 1
-    }
-
-    if (m > 1)
-      divisors = divisors ++ divisors.map(_ * m.toInt)
-    
-    divisors.sorted
-  }
-
   def add(x: Fractional, y: Fractional): Fractional = {
     val num = (x._1*y._2) + (x._2*y._1)
     val den = x._2*y._2

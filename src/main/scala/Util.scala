@@ -87,6 +87,11 @@ object Util {
     totient
   }
 
+  def getTriangleArea(a: Double, b: Double, c: Double): Double = {
+    val s = (a+b+c)/2
+    Math.sqrt(s*(s-a)*(s-b)*(s-c))
+  }
+  
   @tailrec
   private def gcd(x: Long, y: Long): Long = {
     val xAbs = Math.abs(x)
